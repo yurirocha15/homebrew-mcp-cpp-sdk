@@ -1,16 +1,16 @@
 class McpCppSdk < Formula
   desc "Model Context Protocol C++ SDK"
   homepage "https://github.com/yurirocha15/mcp-cpp-sdk"
-  url "https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.3.0/mcp-cpp-sdk-0.3.0.tar.gz"
-  sha256 "31ad6f5f63eb1b9101f0ecaac54db10021ecfec0b2fe85740a8172e0cc62dd20"
-  license all_of: ["Apache-2.0", "BSL-1.0"]
+  url "https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.4.0/mcp-cpp-sdk-0.4.0.tar.gz"
+  sha256 "c5f231d7b96b393d6fef82316ecb4199487b6065ec648e4e3844ba0d71cdab77"
+  license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/yurirocha15/mcp-cpp-sdk"
-    sha256 cellar: :any, arm64_sequoia: "9e49321d2aa1f29ddcaa82714faf6cc292cf65413035d323aacb2716b2e0dfe7"
-    sha256 cellar: :any, sequoia:       "aca31bfa6e21b4b176f94088cc8222da3a70f75469dbe2350ef7dcc8ee335113"
-    sha256 cellar: :any, arm64_linux:   "6e0ade67e8f5d68cd5242ee3030745f27f94a79be12399b4fb011b8dcf7177d6"
-    sha256 cellar: :any, x86_64_linux:  "eec8c660b4d4c68b6e48911f6fce442256dc7d384162b4d9a776c38c66b8de3c"
+    sha256 cellar: :any, arm64_sequoia: "d5ef60d44546ed4743d20d67e08686b504b934c8a2be8d6ce41da9e47853a169"
+    sha256 cellar: :any, sequoia:       "e7ea5c1acc30374ea790b08d4274dc50eef127d72588f1e532ee7388f3603eca"
+    sha256 cellar: :any, arm64_linux:   "1d9d12ccc0ee10eef5605f83bbd802aa394f806941016a85238cb7984e0ce9c1"
+    sha256 cellar: :any, x86_64_linux:  "d4303be75eb4b5914a62bd15f23860a9be94ee7d54add52f2f3d13e934444018"
   end
 
   depends_on "cmake" => :build
