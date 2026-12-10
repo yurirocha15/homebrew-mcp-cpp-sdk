@@ -194,7 +194,7 @@ def _verify_publication_contract(value: object, *, publisher_repository_id: str)
     targets = _mapping(value.get("channel_targets"), "channel targets")
     if set(targets) != {"aur", "homebrew", "chocolatey"} or targets.get("homebrew") != {
         "tap": PUBLISHER_REPOSITORY,
-        "bottle_tags": ["sequoia", "arm64_sequoia", "x86_64_linux", "arm64_linux"],
+        "bottle_tags": ["arm64_sequoia", "x86_64_linux", "arm64_linux"],
     }:
         raise ValueError("publication contract Homebrew target differs from publisher")
     destinations = _mapping(value.get("destinations"), "destinations")

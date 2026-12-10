@@ -156,8 +156,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15-intel
-            tag: sequoia
           - runner: macos-15
             tag: arm64_sequoia
           - runner: ubuntu-24.04
@@ -266,8 +264,8 @@ jobs:
         run: |
           python3 -I -S publisher/verify_handoffs.py --directory bottles \
             --run-id "${RUN_ID}" --run-attempt "${RUN_ATTEMPT}" \
-            --expected-tag sequoia --expected-tag arm64_sequoia \
-            --expected-tag x86_64_linux --expected-tag arm64_linux \
+            --expected-tag arm64_sequoia --expected-tag x86_64_linux \
+            --expected-tag arm64_linux \
             --output bottle-ledger.json
           test "$(find bottles -name mcp-cpp-sdk.rb -print0 | xargs -0 sha256sum | cut -d' ' -f1 | sort -u | wc -l)" = 1
           mkdir -p Formula
@@ -298,7 +296,7 @@ jobs:
           tap_dir="$(brew --repository yurirocha15/mcp-cpp-sdk)"
           cp "${tap_dir}/Formula/mcp-cpp-sdk.rb" publication/mcp-cpp-sdk.rb
           grep -Fq '  bottle do' publication/mcp-cpp-sdk.rb
-          for tag in sequoia arm64_sequoia x86_64_linux arm64_linux; do
+          for tag in arm64_sequoia x86_64_linux arm64_linux; do
             test "$(grep -Ec "^    sha256 .*\b${tag}: +\"[0-9a-f]{64}\"" publication/mcp-cpp-sdk.rb)" = 1
           done
           # Plain file names, without a directory prefix and without SHA256SUMS itself.
