@@ -235,7 +235,7 @@ def contract() -> dict[str, object]:
             "aur": {},
             "homebrew": {
                 "tap": "yurirocha15/homebrew-mcp-cpp-sdk",
-                "bottle_tags": ["sequoia", "arm64_sequoia", "x86_64_linux", "arm64_linux"],
+                "bottle_tags": ["arm64_sequoia", "x86_64_linux", "arm64_linux"],
             },
             "chocolatey": {},
         },
@@ -348,7 +348,7 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "ledger.json"
             path.write_text(json.dumps({"schema_version": 1, "run_id": "9", "run_attempt": "1", "bottles": bottles}))
-            self.assertEqual(len(load_bottles(path, run_id="9", run_attempt="2")), 4)
+            self.assertEqual(len(load_bottles(path, run_id="9", run_attempt="2")), 3)
             with self.assertRaises(ValueError):
                 load_bottles(path, run_id="10", run_attempt="1")
 
@@ -378,7 +378,7 @@ class PublicationTests(unittest.TestCase):
         records = _index_records(self.index(bottles), expected)
         self.assertEqual([item["tag"] for item in records], sorted(f"0.2.0.{t}" for t in BOTTLE_TAGS))
         with self.assertRaisesRegex(ValueError, "partial"):
-            _index_records(self.index(bottles, skip={"sequoia"}), expected)
+            _index_records(self.index(bottles, skip={"arm64_sequoia"}), expected)
         wrong = self.index(bottles)
         wrong["manifests"][0]["annotations"]["sh.brew.bottle.digest"] = "f" * 64
         with self.assertRaisesRegex(ValueError, "exact bottle digest"):
@@ -438,8 +438,8 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(seen["env"]["HOMEBREW_GITHUB_PACKAGES_USER"], "yurirocha15")
             self.assertEqual(seen["env"]["HOMEBREW_GITHUB_PACKAGES_TOKEN"], "secret-token")
             self.assertNotIn("GH_TOKEN", seen["env"])
-            self.assertEqual(len(seen["files"]), 8)
-            self.assertEqual(sorted(path.name for path in root.iterdir()).__len__(), 8)
+            self.assertEqual(len(seen["files"]), 6)
+            self.assertEqual(sorted(path.name for path in root.iterdir()).__len__(), 6)
             failed = subprocess.CompletedProcess([], 1, "", "boom secret-token")
             with (
                 mock.patch("publisher.homebrew_publish.subprocess.run", return_value=failed),
@@ -593,13 +593,13 @@ class HandoffTests(unittest.TestCase):
             digest = hashlib.sha256(b"bottle").hexdigest()
             metadata = {
                 "root_url": "https://ghcr.io/v2/yurirocha15/mcp-cpp-sdk",
-                "tags": {"sequoia": {"sha256": digest}},
+                "tags": {"arm64_sequoia": {"sha256": digest}},
             }
             metadata_path = root / "bottle.json"
             metadata_path.write_text(json.dumps(metadata))
             handoff = {
                 "schema_version": 1, "run_id": "1", "run_attempt": "1",
-                "bottle_tag": "sequoia", "bottle_file": bottle.name,
+                "bottle_tag": "arm64_sequoia", "bottle_file": bottle.name,
                 "bottle_sha256": digest, "json_file": metadata_path.name,
                 "json_sha256": hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
             }
