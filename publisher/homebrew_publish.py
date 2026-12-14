@@ -22,7 +22,7 @@ from urllib.parse import quote, urlencode
 REPOSITORY = "yurirocha15/homebrew-mcp-cpp-sdk"
 PACKAGE = "yurirocha15/mcp-cpp-sdk/mcp-cpp-sdk"
 FORMULA_PATH = "Formula/mcp-cpp-sdk.rb"
-BOTTLE_TAGS = {"sequoia", "arm64_sequoia", "x86_64_linux", "arm64_linux"}
+BOTTLE_TAGS = {"arm64_sequoia", "x86_64_linux", "arm64_linux"}
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 OCI_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -158,7 +158,7 @@ def load_bottles(path: Path, *, run_id: str, run_attempt: str) -> list[dict[str,
         ):
             raise ValueError("bottle ledger entry identity is malformed")
         bottles.append(dict(item))
-    if {item["bottle_tag"] for item in bottles} != BOTTLE_TAGS or len(bottles) != 4:
+    if {item["bottle_tag"] for item in bottles} != BOTTLE_TAGS or len(bottles) != len(BOTTLE_TAGS):
         raise ValueError("bottle ledger tag inventory is not exact")
     return sorted(bottles, key=lambda item: item["bottle_tag"])
 
@@ -421,8 +421,8 @@ def _upload_bottles(directory: Path, token: str) -> None:
     """
 
     metadata = sorted(directory.glob("*.bottle.json"))
-    if len(metadata) != 4:
-        raise ValueError("publication bundle does not contain four bottle metadata files")
+    if len(metadata) != len(BOTTLE_TAGS):
+        raise ValueError("publication bundle does not contain one metadata file per bottle tag")
     env = dict(
         os.environ,
         HOMEBREW_GITHUB_PACKAGES_USER=PACKAGES_USER,
@@ -567,7 +567,7 @@ def _registry_get(host: str, path: str, headers: Mapping[str, str]) -> tuple[int
 
 
 def verify_public_manifests(manifests: object, version: str) -> None:
-    if not isinstance(manifests, list) or len(manifests) != 4:
+    if not isinstance(manifests, list) or len(manifests) != len(BOTTLE_TAGS):
         raise ValueError("finalization ledger has no exact GHCR manifest inventory")
     token = _ghcr_token()
     expected = []
